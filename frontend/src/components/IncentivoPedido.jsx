@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import { useBebidas } from "../context/BebidasContext";
 import { useCarrito } from "../context/CarritoContext";
 import { getConfigIncentivo, getEnvioConfig } from "../services/api";
+import ImagenProducto from "./ImagenProducto";
 
 export default function IncentivoPedido() {
   const { bebidas } = useBebidas();
@@ -163,13 +164,11 @@ const productosSugeridos = useMemo(() => {
                 key={producto._id || producto.id}
                 className="bg-[#F2ECE4] rounded-xl p-4 border border-[#CDC7BD] hover:shadow-md transition-shadow"
               >
-                {producto.imagen && (
-                  <img
-                    src={producto.imagen}
-                    alt={producto.nombre}
-                    className="w-full h-40 object-contain rounded-lg mb-3"
-                  />
-                )}
+                <ImagenProducto
+                  src={producto.imagen}
+                  alt={producto.nombre}
+                  className="w-full h-40 object-contain rounded-lg mb-3"
+                />
                 <h5 className="font-semibold text-[#04090C] text-sm mb-2 line-clamp-2">
                   {producto.nombre}
                 </h5>

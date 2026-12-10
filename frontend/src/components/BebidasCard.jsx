@@ -1,5 +1,6 @@
 // components/BebidasCard.jsx
 import React from "react";
+import ImagenProducto from "./ImagenProducto";
 
 const BebidasCard = ({ bebida, onEdit, onDelete }) => {
   const sinStock = (bebida.stock ?? 0) <= 0;
@@ -13,19 +14,13 @@ const BebidasCard = ({ bebida, onEdit, onDelete }) => {
         </div>
       )}
 
-      {bebida.imagen && (
-        <div className="mb-4">
-          <img
-            src={bebida.imagen}
-            alt={bebida.nombre}
-            className="w-full h-48 object-contain rounded-lg"
-            onError={(e) => {
-              e.target.src =
-                "https://placehold.co/400x300/CDC7BD/04090C?text=Sin+Imagen";
-            }}
-          />
-        </div>
-      )}
+      <div className="mb-4">
+        <ImagenProducto
+          src={bebida.imagen}
+          alt={bebida.nombre}
+          className="w-full h-48 object-contain rounded-lg"
+        />
+      </div>
 
       <div className="flex-1">
         <h3 className="text-xl font-bold text-[#04090C] mb-2">

@@ -5,6 +5,7 @@ import {
   eliminarTodosPedidos,
 } from "../services/api";
 import { Link } from "react-router-dom";
+import ImagenProducto from "./ImagenProducto";
 
 const MisPedidos = () => {
   const [pedidos, setPedidos] = useState([]);
@@ -148,13 +149,11 @@ const MisPedidos = () => {
                         className="flex justify-between items-center bg-[#CDC7BD]/20 p-3 rounded-lg"
                       >
                         <div className="flex items-center gap-3">
-                          {item.bebida?.imagen && (
-                            <img
-                              src={item.bebida.imagen}
-                              alt={item.nombre}
-                              className="w-12 h-12 object-cover rounded"
-                            />
-                          )}
+                          <ImagenProducto
+                            src={item.bebida?.imagen}
+                            alt={item.nombre}
+                            className="w-12 h-12 object-contain rounded"
+                          />
                           <div>
                             <p className="font-medium text-[#04090C]">
                               {item.nombre}

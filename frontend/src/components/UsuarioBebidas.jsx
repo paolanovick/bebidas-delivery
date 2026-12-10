@@ -1,6 +1,7 @@
 import React from "react";
 import { useCarrito } from "../context/CarritoContext";
 import { ShoppingCart } from "lucide-react";
+import ImagenProducto from "./ImagenProducto";
 
 export default function UsuarioBebidas({ bebidas }) {
   const { agregar } = useCarrito();
@@ -30,11 +31,8 @@ export default function UsuarioBebidas({ bebidas }) {
             key={b._id}
             className="bg-white shadow-lg rounded-xl p-4 md:p-5 flex flex-col items-center text-center border border-[#CDC7BD] hover:border-[#590707] hover:shadow-2xl transition-all"
           >
-            <img
-              src={
-                b.imagen ||
-                "https://placehold.co/150/CDC7BD/04090C?text=Sin+Imagen"
-              }
+            <ImagenProducto
+              src={b.imagen}
               alt={b.nombre}
               className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-xl mb-3 border-2 border-[#CDC7BD]"
             />
