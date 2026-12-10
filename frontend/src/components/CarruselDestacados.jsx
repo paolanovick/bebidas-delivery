@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCarrito } from "../context/CarritoContext";
+import ImagenProducto from "./ImagenProducto";
 
 export default function CarruselDestacados({
   productos,
@@ -116,7 +117,7 @@ export default function CarruselDestacados({
                         </div>
                       )}
 
-                      <img
+                      <ImagenProducto
                         src={b.imagen}
                         alt={b.nombre}
                         data-product-image
@@ -124,10 +125,6 @@ export default function CarruselDestacados({
       w-full h-24 sm:h-32 md:h-40
        object-contain rounded-lg mt-4
     "
-                        onError={(e) =>
-                          (e.target.src =
-                            "https://placehold.co/400x300?text=Sin+Imagen")
-                        }
                       />
                     </div>
 

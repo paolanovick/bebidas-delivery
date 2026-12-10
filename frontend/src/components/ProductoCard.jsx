@@ -1,4 +1,5 @@
 import { useCarrito } from "../context/CarritoContext";
+import ImagenProducto from "./ImagenProducto";
 
 export default function ProductoCard({
   producto,
@@ -34,14 +35,11 @@ export default function ProductoCard({
         </div>
       )}
 
-      <img
+      <ImagenProducto
         src={producto.imagen}
         alt={producto.nombre}
         data-product-image
         className="w-full h-40 object-contain rounded-lg mb-2"
-        onError={(e) =>
-          (e.target.src = "https://placehold.co/400x300?text=Sin+Imagen")
-        }
       />
 
       <h3 className="text-lg font-semibold line-clamp-2 text-[#04090C]">

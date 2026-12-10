@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import ImagenProducto from "./ImagenProducto";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -207,7 +208,7 @@ export default function BebidasListCategorias({
                       className="border-b hover:bg-[#F2ECE4] transition"
                     >
                       <td className="py-3 px-4">
-                        <img
+                        <ImagenProducto
                           src={b.imagen}
                           alt={b.nombre}
                           className="w-14 h-14 object-contain rounded-lg border border-[#CDC7BD]" /* ✅ Cambiar object-cover por object-contain */

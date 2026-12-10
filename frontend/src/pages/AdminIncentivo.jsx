@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { getConfigIncentivo, updateConfigIncentivo, getBebidas } from "../services/api";
+import ImagenProducto from "../components/ImagenProducto";
 
 export default function AdminIncentivo() {
   const [config, setConfig] = useState({
@@ -193,13 +194,11 @@ export default function AdminIncentivo() {
                   key={producto._id}
                   className="bg-[#F2ECE4] rounded-xl p-3 border border-[#CDC7BD]"
                 >
-                  {producto.imagen && (
-                    <img
-                      src={producto.imagen}
-                      alt={producto.nombre}
-                      className="w-full h-20 object-cover rounded-lg mb-2"
-                    />
-                  )}
+                  <ImagenProducto
+                    src={producto.imagen}
+                    alt={producto.nombre}
+                    className="w-full h-20 object-contain rounded-lg mb-2"
+                  />
                   <h5 className="font-semibold text-[#04090C] text-xs mb-1 line-clamp-2">
                     {producto.nombre}
                   </h5>

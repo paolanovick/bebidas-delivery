@@ -6,6 +6,7 @@ import { useSEO } from "../hooks/useSEO";
 import { crearPedido, getEnvioConfig } from "../services/api";
 import { ShoppingCart, Trash2, Send } from "lucide-react";
 import IncentivoPedido from "../components/IncentivoPedido";
+import ImagenProducto from "../components/ImagenProducto";
 // ✅ AGREGAR ESTA LÍNEA
 const ADMIN_WHATSAPP = "5492494252530";
 
@@ -349,13 +350,11 @@ ${comentarios || "Sin notas"}
             key={id}
             className="bg-white rounded-2xl shadow-md p-4 mb-4 flex items-center gap-4 border border-[#e6e2dc]"
           >
-            {item.imagen && (
-              <img
-                src={item.imagen}
-                alt={item.nombre}
-                className="w-20 h-20 object-cover rounded-xl border border-[#d3cdc6]"
-              />
-            )}
+            <ImagenProducto
+              src={item.imagen}
+              alt={item.nombre}
+              className="w-20 h-20 object-contain rounded-xl border border-[#d3cdc6]"
+            />
 
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-lg text-[#04090C] truncate">

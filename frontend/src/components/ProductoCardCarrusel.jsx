@@ -1,4 +1,5 @@
 import { useCarrito } from "../context/CarritoContext";
+import ImagenProducto from "./ImagenProducto";
 
 export default function ProductoCardCarrusel({
   producto,
@@ -47,14 +48,11 @@ export default function ProductoCardCarrusel({
           </div>
         )}
 
-        <img
+        <ImagenProducto
           src={producto.imagen}
           alt={producto.nombre}
           data-product-image
           className="w-full h-24 sm:h-32 md:h-40 object-contain rounded-lg mt-4" /* ✅ Cambiar object-cover por object-contain */
-          onError={(e) =>
-            (e.target.src = "https://placehold.co/400x300?text=Sin+Imagen")
-          }
         />
       </div>
 
